@@ -1,1 +1,129 @@
+@import './styles/mixins';
 
+$athlete-height: 231px;
+$size-photo: 200px;
+$item-height: 231px;
+$ellipse-size: 32px;
+
+* {
+  box-sizing: border-box;
+}
+
+.people {
+  --columns: 1;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  max-width: fit-content;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: 30px 40px;
+
+  &__item {
+    display: flex;
+    justify-content: center;
+  }
+
+  @include onSmallTablet {
+    --columns: 2;
+  }
+
+  @include onTablet {
+    --columns: 2;
+  }
+
+  @include onDesktop {
+    --columns: 4;
+  }
+
+  @include onBigDesktop {
+    --columns: 4;
+  }
+}
+
+.athlete {
+  height: $athlete-height;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 30px;
+  transition: all 1s ease;
+  transition-delay: 1s;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__photo-wrapper {
+    position: relative;
+    margin-bottom: 8px;
+    transition: background-color 1s ease, border-radius 1s ease;
+    transition-delay: 1s;
+  }
+
+  &__image {
+    display: block;
+    height: $size-photo;
+    width: $size-photo;
+    border-radius: 50%;
+    transition: border-radius 1s ease;
+    transition-delay: 1s;
+  }
+
+  &__rank {
+    display: block;
+    align-content: center;
+    position: absolute;
+    top: 84px;
+    right: 10px;
+    background: rgba(255, 255, 255, 1);
+    border-radius: 50%;
+    height: $ellipse-size;
+    width: $ellipse-size;
+    color: rgba(139, 0, 0, 1);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__name {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  &__stats {
+    opacity: 0;
+    visibility: hidden;
+    font-weight: 400;
+    font-size: 18px;
+    transition: opacity 1s ease, visibility 1s ease;
+    transition-delay: 1s;
+  }
+
+  &:hover {
+    transform: scale(1.4);
+    z-index: 10;
+
+    .athlete__image {
+      border-radius: 60px;
+    }
+
+    .athlete__photo-wrapper {
+      background-color: rgba(238, 238, 238, 1);
+    }
+
+    .athlete__content {
+      background-color: rgba(238, 238, 238, 1);
+      border-radius: 10px;
+      padding-bottom: 16px;
+    }
+
+    .athlete__stats {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
